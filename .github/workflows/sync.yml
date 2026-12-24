@@ -1,0 +1,51 @@
+name: Sync dotfiles
+on:
+  schedule:
+    - cron: 17 6 * * *
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sync
+jobs:
+  sync:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: razor-x/dotfiles
+          ref: main
+          path: dotfiles
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /home/.chezmoiexternals/skills.yaml
+            /home/.chezmoiscripts/.rename_pi_skills.py
+            /home/.chezmoitemplates/pi/
+            /home/dot_config/pi/AGENTS.md.tmpl
+            /home/dot_config/pi/skills/
+      - name: Install chezmoi
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --silent --show-error --output chezmoi.deb https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_amd64.deb
+          echo '979e9bd52b9016a8458010777d74558331db9dfce203e42e130640f3290f9db0  chezmoi.deb' | sha256sum --check
+          dpkg-deb --extract chezmoi.deb chezmoi
+          echo "$RUNNER_TEMP/chezmoi/usr/bin" >> "$GITHUB_PATH"
+      - name: Omit local tools and Git settings
+        run: truncate --size 0 dotfiles/home/.chezmoitemplates/pi/{tools,git}.md
+      - run: bash sync.sh dotfiles
+      - name: Publish changed content
+        run: |
+          git add --all plugin
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          manifest=plugin/plugin.json
+          jq '.version |= (split(".") | .[2] |= (tonumber + 1 | tostring) | join("."))' "$manifest" > updated.json
+          mv updated.json "$manifest"
+          jq 'del(."$schema")' "$manifest" > plugin/.claude-plugin/plugin.json
+          git add "$manifest" plugin/.claude-plugin/plugin.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --message "Sync skills and instructions from razor-x/dotfiles@$(git -C dotfiles rev-parse --short HEAD)"
+          git push

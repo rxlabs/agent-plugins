@@ -1,0 +1,14 @@
+{
+  "name": "razor-x-plugins",
+  "owner": { "name": "razor-x" },
+  "metadata": {
+    "description": "Skills and instructions from razor-x/dotfiles."
+  },
+  "plugins": [
+    {
+      "name": "razor-x",
+      "source": "./plugin",
+      "description": "Personal engineering, writing, and collaboration instructions and skills."
+    }
+  ]
+}

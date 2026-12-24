@@ -1,0 +1,12 @@
+{
+  "name": "razor-x-plugins",
+  "interface": { "displayName": "Razor-X plugins" },
+  "plugins": [
+    {
+      "name": "razor-x",
+      "source": { "source": "local", "path": "./plugin" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
