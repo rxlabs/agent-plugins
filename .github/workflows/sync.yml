@@ -43,6 +43,5 @@ jobs:
           commit_message: Sync skills and instructions from razor-x/dotfiles@${{ steps.dotfiles.outputs.commit }}
           before_add_hook: |
             manifest=plugin/plugin.json
-            jq '.version |= (split(".") | .[2] |= (tonumber + 1 | tostring) | join("."))' "$manifest" > updated.json
-            mv updated.json "$manifest"
-            jq 'del(."$schema")' "$manifest" > plugin/.claude-plugin/plugin.json
+            jq '.version |= (split(".") | .[2] |= (tonumber + 1 | tostring) | join("."))' "$manifest" > plugin/.claude-plugin/plugin.json
+            cp plugin/.claude-plugin/plugin.json "$manifest"
