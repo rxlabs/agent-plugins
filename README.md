@@ -5,16 +5,16 @@ I use this plugin to bring my [Pi skills and instructions](https://github.com/ra
 ## Claude Code
 
 ```text
-/plugin install razor-x --marketplace rxlabs/agent-plugins
+/plugin install razorx --marketplace rxlabs/agent-plugins
 ```
 
-On the web, add `rxlabs/agent-plugins` under [Customize > Plugins](https://claude.ai/customize/plugins) and install `razor-x`.
+On the web, add `rxlabs/agent-plugins` under [Customize > Plugins](https://claude.ai/customize/plugins) and install `razorx`.
 
 ## Codex
 
 ```sh
 codex plugin marketplace add rxlabs/agent-plugins
-codex plugin add razor-x@razor-x-plugins
+codex plugin add razorx@razor-x-plugins
 ```
 
 ## Sync

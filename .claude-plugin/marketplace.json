@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "razor-x",
+      "name": "razorx",
       "source": "./plugin",
       "description": "Personal engineering, writing, and collaboration instructions and skills."
     }

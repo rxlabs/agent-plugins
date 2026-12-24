@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "razor-x",
+  "name": "razorx",
   "author": { "name": "razor-x" },
   "version": "1.0.2",
   "description": "Personal engineering, writing, and collaboration instructions and skills."

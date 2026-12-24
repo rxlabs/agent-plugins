@@ -3,7 +3,7 @@
   "interface": { "displayName": "Razor-X plugins" },
   "plugins": [
     {
-      "name": "razor-x",
+      "name": "razorx",
       "source": { "source": "local", "path": "./plugin" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
