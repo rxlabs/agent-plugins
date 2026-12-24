@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
+        id: dotfiles
         with:
           repository: razor-x/dotfiles
           ref: main
@@ -35,17 +36,13 @@ jobs:
         run: truncate --size 0 dotfiles/home/.chezmoitemplates/pi/{tools,git}.md
       - run: bash sync.sh dotfiles
       - name: Publish changed content
-        run: |
-          git add --all plugin
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          manifest=plugin/plugin.json
-          jq '.version |= (split(".") | .[2] |= (tonumber + 1 | tostring) | join("."))' "$manifest" > updated.json
-          mv updated.json "$manifest"
-          jq 'del(."$schema")' "$manifest" > plugin/.claude-plugin/plugin.json
-          git add "$manifest" plugin/.claude-plugin/plugin.json
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --message "Sync skills and instructions from razor-x/dotfiles@$(git -C dotfiles rev-parse --short HEAD)"
-          git push
+        uses: stefanzweifel/git-auto-commit-action@v7
+        with:
+          file_pattern: plugin
+          commit_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          commit_message: Sync skills and instructions from razor-x/dotfiles@${{ steps.dotfiles.outputs.commit }}
+          before_add_hook: |
+            manifest=plugin/plugin.json
+            jq '.version |= (split(".") | .[2] |= (tonumber + 1 | tostring) | join("."))' "$manifest" > updated.json
+            mv updated.json "$manifest"
+            jq 'del(."$schema")' "$manifest" > plugin/.claude-plugin/plugin.json
