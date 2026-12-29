@@ -1,4 +1,4 @@
-# Global Pi instructions
+# Global agent instructions
 
 ## Writing
 
