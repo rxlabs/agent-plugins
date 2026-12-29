@@ -16,5 +16,7 @@ for manifest in "$pi"/skills/**/SKILL.md; do
 	mv --no-target-directory "$skill" "$dest/skills/${skill##*/}"
 done
 
+python3 split-instructions.py "$pi/AGENTS.md" "$dest/instructions" >"$dest/hooks.json"
 rsync --recursive --checksum --delete "$dest/skills/" plugin/skills/
-cp "$pi/AGENTS.md" plugin/instructions.md
+rsync --recursive --checksum --delete "$dest/instructions/" plugin/instructions/
+cp "$dest/hooks.json" plugin/hooks/hooks.json

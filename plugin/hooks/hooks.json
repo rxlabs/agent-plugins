@@ -5,7 +5,15 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/instructions.md\""
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/instructions/01-writing.md\""
+          },
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/instructions/02-engineering.md\""
+          },
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/instructions/03-collaboration.md\""
           }
         ]
       }
